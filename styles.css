@@ -116,19 +116,10 @@ p, .contributions li {
 
 .portrait {
   display: block;
-  inline-size: clamp(5rem, 9.5vw, 7.25rem);
-  aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: 50%;
-}
-
-.portrait img {
-  display: block;
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-  object-position: center 25%;
-  transform: scale(1.04);
+  inline-size: clamp(4.5rem, 8vw, 6.25rem);
+  block-size: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
 }
 
 h1 {
@@ -315,7 +306,7 @@ summary > span {
   }
 
   .portrait {
-    inline-size: 4.875rem;
+    inline-size: 4.25rem;
   }
 
   h1 {
