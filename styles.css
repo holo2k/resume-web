@@ -107,6 +107,21 @@ p, .contributions li {
   padding-block-end: 2rem;
 }
 
+.identity {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.portrait {
+  display: block;
+  inline-size: clamp(4.5rem, 8vw, 6.25rem);
+  block-size: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+}
+
 h1 {
   font-size: clamp(2.4rem, 6vw, 5.1rem);
   font-weight: 700;
@@ -290,6 +305,19 @@ summary > span {
     gap: 1.35rem;
   }
 
+  .portrait {
+    inline-size: 4.25rem;
+  }
+
+  h1 {
+    font-size: clamp(1.75rem, 8vw, 2.4rem);
+  }
+
+  .profession {
+    margin-block-start: 0.4rem;
+    font-size: clamp(1rem, 4.6vw, 1.2rem);
+  }
+
   .contact-list {
     display: flex;
     flex-wrap: wrap;
@@ -328,6 +356,10 @@ summary > span {
   .masthead-grid {
     grid-template-columns: minmax(0, 1fr) 12rem;
     padding-block-end: 0;
+  }
+
+  .portrait {
+    inline-size: 3.5rem;
   }
 
   h1 {
