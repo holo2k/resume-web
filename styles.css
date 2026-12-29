@@ -118,8 +118,11 @@ p, .contributions li {
   display: block;
   inline-size: clamp(4.5rem, 8vw, 6.25rem);
   block-size: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 20%;
   border: 1px solid var(--line);
-  border-radius: 0.25rem;
+  border-radius: 50%;
 }
 
 h1 {
