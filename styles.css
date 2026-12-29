@@ -1,0 +1,367 @@
+@font-face {
+  font-family: "Golos Text";
+  src: url("assets/golos-cyrillic.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Golos Text";
+  src: url("assets/golos-latin.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #f8f9fc;
+  --ink: #192739;
+  --muted: #4a586a;
+  --line: #c9d2df;
+  --accent: #244e87;
+  --selection: #dbe8f9;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-block-start: 1.5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Golos Text", "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+::selection {
+  background: var(--selection);
+  color: var(--ink);
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.21em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:is(a, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+h1, h2, h3, p, dl, dd, ul {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+p, .contributions li {
+  max-inline-size: 70ch;
+  text-wrap: pretty;
+}
+
+.page-width {
+  max-inline-size: 75rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto auto 1rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--paper);
+  transform: translateY(-130%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.masthead {
+  border-block-start: 0.375rem solid var(--accent);
+  padding-block-start: clamp(2.5rem, 7vw, 5.25rem);
+}
+
+.masthead-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 15rem);
+  align-items: end;
+  gap: 2rem clamp(2rem, 5vw, 4rem);
+  padding-block-end: 2rem;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 6vw, 5.1rem);
+  font-weight: 700;
+  letter-spacing: -0.037em;
+  line-height: 1.03;
+}
+
+.profession {
+  margin-block-start: 0.7rem;
+  color: var(--accent);
+  font-size: clamp(1.2rem, 2.8vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.intro {
+  margin-block-start: 1rem;
+  max-inline-size: 61ch;
+  font-size: clamp(1rem, 1.7vw, 1.125rem);
+}
+
+.availability {
+  margin-block-start: 0.65rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.contact-list, .section-nav ul {
+  padding: 0;
+  list-style: none;
+}
+
+.contacts {
+  font-style: normal;
+}
+
+.contacts p {
+  font-size: 0.9rem;
+  font-weight: 650;
+  margin-block-end: 0.3rem;
+}
+
+.contact-list a {
+  display: inline-block;
+  padding-block: 0.3rem;
+  overflow-wrap: anywhere;
+}
+
+.contact-list .preferred {
+  font-weight: 650;
+}
+
+.section-nav {
+  padding-block: 0.5rem;
+  border-block: 1px solid var(--line);
+}
+
+.section-nav ul, .project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1.5rem;
+}
+
+.section-nav a {
+  display: inline-block;
+  padding-block: 0.52rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+main {
+  padding-block-end: 4rem;
+}
+
+.resume-section {
+  margin-block-start: clamp(2.75rem, 7vw, 4.5rem);
+}
+
+h2 {
+  margin-block-end: 1rem;
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  font-weight: 680;
+  letter-spacing: -0.025em;
+}
+
+.date, .tech {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.record {
+  display: grid;
+  grid-template-columns: 11.5rem minmax(0, 1fr);
+  gap: 0.5rem 1.5rem;
+  align-items: baseline;
+  border-block-start: 1px solid var(--line);
+  padding-block: 1.3rem;
+}
+
+.record-body {
+  min-inline-size: 0;
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 670;
+  letter-spacing: -0.015em;
+}
+
+.record-body > * + * {
+  margin-block-start: 0.38rem;
+}
+
+.role {
+  color: var(--accent);
+  font-weight: 620;
+}
+
+.contributions {
+  padding-inline-start: 1.2rem;
+  margin-block-start: 0.7rem;
+}
+
+.contributions li + li {
+  margin-block-start: 0.4rem;
+}
+
+.project-links {
+  margin-block-start: 0.6rem;
+  font-size: 0.9375rem;
+}
+
+.project-links a {
+  padding-block: 0.2rem;
+}
+
+.archive {
+  border-block: 1px solid var(--line);
+}
+
+summary {
+  padding-block: 0.85rem;
+  color: var(--accent);
+  font-weight: 620;
+  cursor: pointer;
+}
+
+summary > span {
+  margin-inline-start: 0.3rem;
+}
+
+.archive .record {
+  padding-block: 1rem;
+}
+
+.archive h3 {
+  font-size: 1.0625rem;
+}
+
+.fact-list {
+  border-block-end: 1px solid var(--line);
+}
+
+.fact-list > div {
+  display: grid;
+  grid-template-columns: 11.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.28rem 1.5rem;
+  border-block-start: 1px solid var(--line);
+  padding-block: 0.72rem;
+}
+
+.fact-list dt {
+  font-weight: 630;
+}
+
+@media (max-width: 720px) {
+  .masthead-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.35rem;
+  }
+
+  .contact-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.1rem;
+  }
+
+  .contact-list a {
+    padding-block: 0.38rem;
+  }
+
+  .record, .fact-list > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .record {
+    padding-block: 1.1rem;
+  }
+}
+
+@media print {
+  :root {
+    --paper: #fff;
+    --ink: #101820;
+    --gutter: 0rem;
+  }
+
+  body {
+    font-size: 10pt;
+  }
+
+  .masthead {
+    padding-block-start: 0;
+    border: 0;
+  }
+
+  .masthead-grid {
+    grid-template-columns: minmax(0, 1fr) 12rem;
+    padding-block-end: 0;
+  }
+
+  h1 {
+    font-size: 30pt;
+  }
+
+  h2 {
+    font-size: 16pt;
+    break-after: avoid;
+  }
+
+  h3 {
+    font-size: 12pt;
+  }
+
+  .profession {
+    font-size: 15pt;
+  }
+
+  .intro {
+    font-size: inherit;
+  }
+
+  .section-nav, .skip-link {
+    display: none;
+  }
+
+  .resume-section {
+    margin-block-start: 1.5rem;
+  }
+
+  .record {
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    padding-block: 0.6rem;
+    break-inside: avoid;
+  }
+}

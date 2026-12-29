@@ -1,460 +1,275 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <title>Беликов Никита</title>
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --text-main: #1f2937;
-      --text-light: #6b7280;
-      --bg: #f9fafb;
-      --card-bg: #ffffff;
-      --border: #e5e7eb;
-    }
-
-    * { box-sizing: border-box; }
-
-    body { 
-      font-family: 'Inter', sans-serif; 
-      margin: 0;
-      padding: 40px 20px;
-      line-height: 1.6; 
-      color: var(--text-main); 
-      background-color: var(--bg);
-    }
-
-    .container {
-      max-width: 850px;
-      margin: 0 auto;
-      background: var(--card-bg);
-      padding: 50px;
-      border-radius: 12px;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-    }
-
-    header {
-      border-bottom: 2px solid var(--primary);
-      padding-bottom: 20px;
-      margin-bottom: 30px;
-    }
-
-    h1 { 
-      font-size: 36px; 
-      margin: 0 0 10px 0;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-    }
-
-    h2 { 
-      font-size: 20px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--primary);
-      margin-top: 40px;
-      margin-bottom: 20px;
-      display: flex;
-      align-items: center;
-    }
-
-    h2::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-      margin-left: 15px;
-    }
-
-    .contact-info { 
-      display: flex;
-      flex-wrap: wrap;
-      gap: 15px;
-      font-size: 14px;
-      color: var(--text-light);
-    }
-
-    .contact-info a { 
-      color: var(--primary); 
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    .contact-info a:hover { text-decoration: underline; }
-
-    .item { margin-bottom: 30px; }
-    
-    .item-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 5px;
-    }
-
-    .title { font-weight: 700; font-size: 18px; }
-    .org { font-weight: 600; color: #4b5563; }
-    .date { font-size: 14px; color: var(--text-light); font-variant-numeric: tabular-nums; }
-
-    .tech-stack {
-      font-size: 13px;
-      background: #eff6ff;
-      color: var(--primary);
-      padding: 4px 10px;
-      border-radius: 6px;
-      display: inline-block;
-      margin-bottom: 8px;
-      font-weight: 600;
-    }
-
-    /* Стили для раскрывающегося списка */
-    /* Обновленные стили для раскрывающихся списков */
-    details {
-      margin-top: 10px;
-    }
-    
-    summary {
-      list-style: none;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--primary);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      user-select: none;
-    }
-    
-    summary::-webkit-details-marker {
-      display: none;
-    }
-    
-    /* Кастомный индикатор: кружок с плюсом */
-    summary::before {
-      content: '+';
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 18px;
-      height: 18px;
-      border: 1px solid var(--primary);
-      border-radius: 4px;
-      margin-right: 10px;
-      font-size: 14px;
-      line-height: 1;
-      transition: all 0.2s ease;
-    }
-    
-    details[open] summary::before {
-      content: '−';
-      background-color: var(--primary);
-      color: white;
-    }
-    
-    details[open] summary {
-      margin-bottom: 12px;
-    }
-
-    ul { 
-      padding-left: 20px; 
-      margin-top: 0;
-      animation: fadeIn 0.4s ease-out; 
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-5px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    li { margin-bottom: 6px; position: relative; }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 20px;
-    }
-
-    .skill-category strong { display: block; margin-bottom: 5px; color: #111; }
-    .skill-category span { font-size: 14px; color: var(--text-light); }
-
-    @media (max-width: 600px) {
-      .container { padding: 20px; }
-      .item-header { flex-direction: column; }
-      h1 { font-size: 28px; }
-    }
-  </style>
+  <meta name="description" content="Никита Беликов, C#/.NET-разработчик. Опыт в складской логистике и банковских сервисах. Проекты, образование и контакты.">
+  <meta name="theme-color" content="#f8f9fc">
+  <title>Никита Беликов · C#/.NET-разработчик</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<div class="container">
-  <header>
-    <h1>Беликов Никита</h1>
-    <div class="contact-info">
-      <span>📞 +7-908-926-00-75</span>
-      <a href="mailto:nneketaa@yandex.ru">✉️ nneketaa@yandex.ru</a>
-      <a href="https://github.com/holo2k" target="_blank">🐙 github.com/holo2k</a>
-      <a href="https://t.me/holo21k" target="_blank">✈️ t.me/holo21k</a>
+  <a class="skip-link" href="#resume">К резюме</a>
+  <header class="masthead">
+    <div class="page-width">
+      <div class="masthead-grid">
+        <div>
+          <h1>Никита Беликов</h1>
+          <p class="profession">C#/.NET-разработчик</p>
+          <p class="intro">Разрабатываю API, бизнес-логику и интеграции для складской логистики, эквайринга и банковских сервисов.</p>
+          <p class="availability">Екатеринбург · готов к переезду в Москву и командировкам</p>
+          <p class="availability">Полная занятость или стажировка · удалённо, гибридно или в офисе</p>
+        </div>
+        <address class="contacts" aria-labelledby="contact-title">
+          <p id="contact-title">Контакты</p>
+          <ul class="contact-list">
+            <li><a class="preferred" href="mailto:nneketaa@yandex.ru">nneketaa@yandex.ru</a></li>
+            <li><a href="tel:+79025850490">+7 902 585-04-90</a></li>
+            <li><a href="https://t.me/holo21k">Telegram</a></li>
+            <li><a href="https://github.com/holo2k">GitHub</a></li>
+          </ul>
+        </address>
+      </div>
+      <nav class="section-nav" aria-label="Разделы резюме">
+        <ul>
+          <li><a href="#experience">Опыт</a></li>
+          <li><a href="#projects">Проекты</a></li>
+          <li><a href="#education">Образование</a></li>
+          <li><a href="#skills">Навыки</a></li>
+        </ul>
+      </nav>
     </div>
   </header>
 
-  <section>
-    <h2>Опыт работы (1 год)</h2>
+  <main id="resume" class="page-width" tabindex="-1">
+    <section id="experience" class="resume-section" aria-labelledby="experience-title">
+      <h2 id="experience-title">Опыт работы</h2>
 
-    <div class="item">
-      <div class="item-header">
-        <span class="title">Стажёр-разработчик (C#/.NET)</span>
-        <span class="date">Июль 2026 — н.в.</span>
-      </div>
-      <div class="org">М.Видео</div>
-      <ul>
-        <li>Разрабатываю backend сервиса обработки брака: бизнес-логику, HTTP API, фоновые задачи и интеграции с внутренними системами.</li>
-        <li>Реализовал отправку данных о перемаркировке через Kafka с повторной обработкой временных ошибок и защитой от повторной публикации после успешной доставки.</li>
-        <li>Оптимизирую запросы к MongoDB с помощью серверной фильтрации, проекций и индексов; учитываю конкурентные изменения и атомарные обновления.</li>
-        <li>Покрываю изменения модульными и интеграционными тестами на xUnit, Shouldly, FakeItEasy и Testcontainers; участвую в code review и сопровождении конфигурации.</li>
-      </ul>
-    </div>
+      <article class="record">
+        <p class="date"><time datetime="2026-07">июль 2026</time> – <time datetime="2026-12">дек. 2026</time></p>
+        <div class="record-body">
+          <h3>М.Видео-Эльдорадо</h3>
+          <p class="role">Стажёр-разработчик</p>
+          <p>Разрабатывал бэкенд для складской логистики и обработки брака. Реализовал <strong>более&nbsp;30 методов API</strong> и повысил покрытие строк кода тестами <strong>с 10&nbsp;% до 60&nbsp;%</strong>.</p>
+          <ul class="contributions">
+            <li>Доработал приёмку по накладным. Добавил учёт недостач, излишков и повреждений, передачу результатов в складскую систему и статусы в отчётах.</li>
+            <li>Добавил группы подбора, импорт заказов из Excel, размещение товаров по ячейкам и отчёты по выполненным заданиям.</li>
+            <li>Добавил получение кодов маркировки и отправку данных о складских операциях через Kafka с повторной отправкой при сбоях.</li>
+            <li>Доработал правила обработки брака и историю решений. Для возвратов с маркетплейсов добавил фильтр по готовности к печати и выгрузку повреждений и комментариев в Excel.</li>
+          </ul>
+          <p class="tech">C# · .NET · MongoDB · Kafka · xUnit · Testcontainers</p>
+        </div>
+      </article>
 
-    <div class="item">
-      <div class="item-header">
-        <span class="title">Младший инженер-разработчик</span>
-        <span class="date">Ноябрь 2025 — Июль 2026</span>
-      </div>
-      <div class="org">Модульбанк</div>
-      <ul>
-        <li>Участвовал в разработке внутренних банковских сервисов и интеграций, работал с API и бизнес-процессами.</li>
-        <li>Реализовывал хранение операций, пополнение счёта, уведомления и передачу операций в финансовый мониторинг.</li>
-        <li>Переносил legacy-процессы на новые решения, в том числе процесс регистрации точки мобильного эквайринга.</li>
-        <li>Участвовал в разработке сервисов интеграции цифрового рубля.</li>
-        <li>Разработал reverse proxy на YARP: добавил микрокэширование, request coalescing, настройку через Consul и логирование в Graylog.</li>
-        <li>Разрабатывал и дорабатывал бизнес-логику, исправлял баги и писал unit-тесты.</li>
-        <li>Работал с C#, Python и T-SQL.</li>
-        <li>Участвовал в код-ревью, daily, retro и других командных процессах.</li>
-      </ul>
-    </div>
+      <article class="record">
+        <p class="date"><time datetime="2025-11">нояб. 2025</time> – <time datetime="2026-07">июль 2026</time></p>
+        <div class="record-body">
+          <h3>Модульбанк</h3>
+          <p class="role">Младший инженер-разработчик</p>
+          <p>Разрабатывал бэкенд в команде цифрового эквайринга. Работал с интеграциями между эквайрингом, CRM, клиентским порталом и сервисами цифрового рубля.</p>
+          <ul class="contributions">
+            <li>Перенёс регистрацию торговых точек Tap2Go на новый процесс и доработал передачу заявок из Модульпея в оркестратор.</li>
+            <li>Внедрил обратный прокси на YARP с настройкой через Consul, логированием в Graylog, микрокэшем и объединением одинаковых запросов.</li>
+            <li>Реализовал пополнение и вывод цифровых рублей, баланс, историю и автопереводы. Добавил обработку многочастных банковских выписок.</li>
+            <li>Подключил B2B-переводы к финансовому мониторингу, добавил ручную проверку операций и обработку квитанций Банка России.</li>
+            <li>Составлял схемы процессов и межсервисного обмена, автоматизировал подготовку тестовых данных и писал модульные тесты.</li>
+          </ul>
+          <p class="tech">C# · Python · T-SQL · YARP · Consul · Graylog</p>
+        </div>
+      </article>
 
-    <div class="item">
-      <div class="item-header">
-        <span class="title">Backend-разработчик (C#/.NET)</span>
-        <span class="date">Октябрь 2025 — Июль 2026</span>
-      </div>
-      <div class="org">Екатеринбургская городская дума</div>
-      <p style="margin: 10px 0 5px 0;">Проектная работа над личным кабинетом для депутатов: backend на ASP.NET Core, интеграции, хранение документов и система уведомлений.</p>
-      <ul>
-        <li>Спроектировал архитектуру системы и структуру базы данных.</li>
-        <li>Реализовал REST API и бизнес-логику на ASP.NET Core.</li>
-        <li>Интегрировал единый вход SSO на базе Keycloak, настроил роли и привязку помощников к депутатам.</li>
-        <li>Реализовал взаимодействие с БД через Entity Framework Core и хранение чувствительных данных в зашифрованном виде.</li>
-        <li>Организовал работу с MinIO: загрузку, хранение и защищённое скачивание документов и медиафайлов.</li>
-        <li>Настроил фоновые задачи с Hangfire.</li>
-        <li>Интегрировал Telegram-бота и push-уведомления через Firebase.</li>
-        <li>Участвовал в выкладке сервиса и настройке CI/CD.</li>
-      </ul>
-    </div>
+      <article class="record">
+        <p class="date"><time datetime="2025-10">окт. 2025</time> – <time datetime="2026-06">июнь 2026</time></p>
+        <div class="record-body">
+          <h3>Екатеринбургская городская дума</h3>
+          <p class="role">C#/.NET-разработчик · проектная работа</p>
+          <p>Спроектировал архитектуру и реализовал REST API личного кабинета депутатов.</p>
+          <ul class="contributions">
+            <li>Настроил единый вход на базе Keycloak, роли и привязку помощников к депутатам.</li>
+            <li>Организовал хранение документов в MinIO. Добавил уведомления через Telegram и Firebase, настроил фоновые задачи в Hangfire.</li>
+            <li>Участвовал в развёртывании сервиса и настройке CI/CD.</li>
+          </ul>
+          <p class="tech">ASP.NET Core · EF Core · Keycloak · MinIO · Hangfire</p>
+        </div>
+      </article>
 
-    <div class="item">
-      <div class="item-header">
-        <span class="title">Инженер-программист</span>
-        <span class="date">Декабрь 2021 — Июнь 2022</span>
-      </div>
-      <div class="org">ОАО «КУМЗ»</div>
-      <ul>
-        <li>Разработал службу интеграции данных между локальной базой Paradox и удалённой MSSQL с использованием C#, WPF, Windows Services и Entity Framework.</li>
-        <li>Работал с legacy-кодом на Delphi, анализировал и оптимизировал процессы обработки данных.</li>
-      </ul>
-    </div>
-  </section>
+      <article class="record">
+        <p class="date"><time datetime="2021-12">дек. 2021</time> – <time datetime="2022-06">июнь 2022</time></p>
+        <div class="record-body">
+          <h3>ОАО «КУМЗ»</h3>
+          <p class="role">Инженер-программист</p>
+          <p>Разработал службу интеграции Paradox и Microsoft SQL Server на C#. Сопровождал существующий код на Delphi.</p>
+          <p class="tech">C# · WPF · Windows Services · Entity Framework · Delphi</p>
+        </div>
+      </article>
+    </section>
 
-  <section>
-    <h2>Проекты</h2>
+    <section id="projects" class="resume-section" aria-labelledby="projects-title">
+      <h2 id="projects-title">Проекты</h2>
 
-    <div class="item">
-      <div class="item-header">
-        <span class="title">Advert Control</span>
-        <span class="date">2026</span>
-      </div>
-      <div class="tech-stack">.NET, Avalonia, PostgreSQL, gRPC, MinIO, Redis, Keycloak, Docker</div>
-      <details>
-        <summary>Подробно..</summary>
-        <ul>
-          <li>Разработал кроссплатформенное приложение (Win, Linux, Mac, Android) для управления рекламными экранами.</li>
-          <li>Реализовал поддержку видео, изображений и динамических таблиц с данными.</li>
-          <li>Создал систему привязки экранов к админке и синхронизации через REST API.</li>
-          <li>Написал backend для управления экранами и формирования конфигураций.</li>
-        </ul>
+      <article class="record">
+        <p class="date"><time datetime="2026">2026</time></p>
+        <div class="record-body">
+          <h3>Нейроатлас</h3>
+          <p>Интерактивный 3D-атлас центральной нервной системы. Можно найти структуру в каталоге, рассмотреть её на модели и открыть справку. На телефонах 3D загружается по запросу, а каталог и поиск доступны сразу.</p>
+          <p class="tech">JavaScript · Three.js · WebGL 2 · GitHub Actions</p>
+          <p class="project-links"><a href="https://projectdomain.ru/neuroatlas/">Открыть нейроатлас</a></p>
+        </div>
+      </article>
+
+      <article class="record">
+        <p class="date"><time datetime="2026">2026</time></p>
+        <div class="record-body">
+          <h3>Пилотный поток</h3>
+          <p>Веб-приложение для выбора пилотного производственного потока. Сравнивает потоки по взвешенным критериям и объясняет предварительный рейтинг при неполных данных.</p>
+          <p>Формулы собираются в таблице или конструкторе. Участники проекта работают с общими данными по ролям, редактируют протокол и выгружают PDF.</p>
+          <p class="tech">C# · ASP.NET Core · PostgreSQL · Angular · Keycloak · PDFsharp</p>
+          <p class="project-links">
+            <a href="https://wooden-chrysopal29118.my-vm.work/pilot-flow/">Открыть приложение</a>
+            <a href="https://github.com/SwagaTeam/pilot-flow-backend">Код бэкенда</a>
+            <a href="https://github.com/SwagaTeam/pilot-flow-frontend">Код фронтенда</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="record">
+        <p class="date"><time datetime="2026">2026</time></p>
+        <div class="record-body">
+          <h3>Advert Control</h3>
+          <p>Кроссплатформенное приложение для управления рекламными экранами на Windows, Linux, macOS и Android. Реализовал поддержку видео, изображений и динамических таблиц, привязку экранов к админке и синхронизацию через API.</p>
+          <p class="tech">.NET · Avalonia · PostgreSQL · gRPC · MinIO · Redis · Keycloak · Docker</p>
+        </div>
+      </article>
+
+      <article class="record">
+        <p class="date"><time datetime="2025">2025</time>–<time datetime="2026">2026</time></p>
+        <div class="record-body">
+          <h3>Deputy App</h3>
+          <p class="role">Победитель хакатона «РадиоХак 2.0»</p>
+          <p>Система управления документами и публикациями депутатов. Спроектировал архитектуру на .NET 9, реализовал API, хранение документов в MinIO и уведомления через Telegram.</p>
+          <p class="tech">ASP.NET Core 9 · Avalonia · PostgreSQL · EF Core · MinIO · Docker</p>
+        </div>
+      </article>
+
+      <details class="archive">
+        <summary><span>Другие проекты</span></summary>
+        <article class="record">
+          <p class="date"><time datetime="2025">2025</time></p>
+          <div class="record-body">
+            <h3>Account Service</h3>
+            <p>REST API для счетов, переводов, выписок и начисления процентов. Добавил доставку событий через Outbox и RabbitMQ, аутентификацию через Keycloak и фоновые задачи в Hangfire.</p>
+            <p class="tech">.NET 9 · PostgreSQL · EF Core · RabbitMQ · Hangfire · Testcontainers</p>
+          </div>
+        </article>
+        <article class="record">
+          <p class="date"><time datetime="2025">2025</time></p>
+          <div class="record-body">
+            <h3>Internship Records</h3>
+            <p>Система учёта стажёров с поиском, фильтрами, пагинацией и обновлениями через SignalR.</p>
+            <p class="tech">ASP.NET Core · Blazor WebAssembly · EF Core · MediatR · SignalR</p>
+          </div>
+        </article>
+        <article class="record">
+          <p class="date"><time datetime="2025">2025</time></p>
+          <div class="record-body">
+            <h3>Boardly</h3>
+            <p>Бэкенд сервиса управления задачами. Реализовал доски, перемещение задач между колонками и аналитику загрузки команды.</p>
+            <p class="tech">ASP.NET Core · PostgreSQL · EF Core · Docker · Kafka</p>
+          </div>
+        </article>
+        <article class="record">
+          <p class="date"><time datetime="2025">2025</time></p>
+          <div class="record-body">
+            <h3>Alfa Billing</h3>
+            <p>Биллинг с автоматическими списаниями, напоминаниями и разграничением доступа по ролям.</p>
+            <p class="tech">ASP.NET Core · PostgreSQL · Quartz · JWT · Docker</p>
+          </div>
+        </article>
+        <article class="record">
+          <p class="date"><time datetime="2024">2024</time></p>
+          <div class="record-body">
+            <h3>Web Clicker</h3>
+            <p>Браузерный кликер с API, MediatR и авторизацией через ASP.NET Identity.</p>
+            <p class="tech">ASP.NET Core · MySQL · EF Core · MediatR · ASP.NET Identity</p>
+          </div>
+        </article>
+        <article class="record">
+          <p class="date"><time datetime="2024">2024</time></p>
+          <div class="record-body">
+            <h3>Show Work</h3>
+            <p>Веб-приложение на ASP.NET Core MVC с CRUD-операциями, динамическими страницами и модульными тестами.</p>
+            <p class="tech">ASP.NET Core MVC · Razor · JavaScript · Dapper · Microsoft SQL Server</p>
+          </div>
+        </article>
+        <article class="record">
+          <p class="date"><time datetime="2024">2024</time></p>
+          <div class="record-body">
+            <h3>The Binding Of Student</h3>
+            <p>Двумерная roguelike-игра с процедурной генерацией комнат и противников.</p>
+            <p class="tech">C# · MonoGame</p>
+          </div>
+        </article>
       </details>
-    </div>
+    </section>
 
-    <div class="item">
-      <div class="item-header">
-        <span class="title">Deputy App (Победитель хакатона «РадиоХак 2.0»)</span>
-        <span class="date">2025 — 2026</span>
-      </div>
-      <div class="tech-stack">C#, ASP.NET Core 9, Avalonia, MinIO, PostgreSQL, EF Core, Docker</div>
-      <details>
-        <summary>Подробно..</summary>
-        <ul>
-          <li>Победитель хакатона «РадиоХак 2.0 — 2025».</li>
-          <li>Спроектировал многослойную микросервисную архитектуру на .NET 9.</li>
-          <li>Реализовал backend для системы управления документами и публикациями депутатов.</li>
-          <li>Настроил JWT-аутентификацию.</li>
-          <li>Разработал хранение файлов в MinIO и выдачу presigned URL для фронтенда.</li>
-          <li>Интегрировал Telegram Bot API для уведомлений и настроил логирование через Serilog.</li>
-          <li>Собрал docker-compose окружение с PostgreSQL, MinIO и ASP.NET API и настроил автоматическую миграцию БД при запуске.</li>
-          <li>Создал и отладил unit-тесты.</li>
-          <li>Координировал backend-разработку и участвовал в финальной презентации проекта.</li>
-        </ul>
-      </details>
-    </div>
+    <section id="education" class="resume-section" aria-labelledby="education-title">
+      <h2 id="education-title">Образование</h2>
+      <article class="record">
+        <p class="date">Выпуск в <time datetime="2027">2027</time> году</p>
+        <div class="record-body">
+          <h3>Уральский федеральный университет</h3>
+          <p>Прикладная информатика, бакалавриат · Институт радиоэлектроники и информационных технологий</p>
+        </div>
+      </article>
+      <article class="record">
+        <p class="date"><time datetime="2022">2022</time></p>
+        <div class="record-body">
+          <h3>Каменск-Уральский политехнический колледж</h3>
+          <p>Информационные системы и программирование · специалист по информационным системам</p>
+        </div>
+      </article>
+      <dl class="fact-list">
+        <div>
+          <dt>Курсы · 2026</dt>
+          <dd>Школа промышленной разработки, Контур<br>
+            Управление проектами в области информационных технологий, УрФУ</dd>
+        </div>
+      </dl>
+    </section>
 
-    <div class="item">
-      <div class="item-header">
-        <span class="title">Account Service</span>
-        <span class="date">2025</span>
-      </div>
-      <div class="tech-stack">C#, ASP.NET Core 9, PostgreSQL, EF Core, MediatR, Docker, Keycloak, RabbitMQ, Hangfire</div>
-      <details>
-        <summary>Подробно..</summary>
-        <ul>
-          <li>Реализовал REST API для управления банковскими счетами и транзакциями.</li>
-          <li>Добавил CRUD для счетов и транзакций, переводы между счетами, выписки и начисление процентов.</li>
-          <li>Внедрил Outbox pattern и RabbitMQ для гарантированной доставки событий.</li>
-          <li>Интегрировал Keycloak (JWT) и Hangfire для Cron-задач.</li>
-          <li>Написал модульные и интеграционные тесты с использованием xUnit и Testcontainers.</li>
-        </ul>
-      </details>
-    </div>
-
-    <div class="item">
-      <div class="item-header">
-        <span class="title">Internship Records</span>
-        <span class="date">2025</span>
-      </div>
-      <div class="tech-stack">C#, ASP.NET Core, Blazor WASM, EF Core, MediatR, FluentValidation, SignalR, Docker</div>
-      <details>
-        <summary>Подробно..</summary>
-        <ul>
-          <li>Разработал веб-приложение для учёта стажёров с фильтрацией, поиском и пагинацией.</li>
-          <li>Реализовал real-time обновления через SignalR и CQRS (MediatR).</li>
-          <li>Организовал многослойную архитектуру (Web, Application, Infrastructure, Domain).</li>
-          <li>Реализовал multi-select привязку сущностей и защиту от удаления связанных данных.</li>
-        </ul>
-      </details>
-    </div>
-
-    <div class="item">
-      <div class="item-header">
-        <span class="title">Boardly</span>
-        <span class="date">2025</span>
-      </div>
-      <div class="tech-stack">C#, ASP.NET Core, PostgreSQL, EF Core, Docker, Kafka</div>
-      <details>
-        <summary>Подробно..</summary>
-        <ul>
-          <li>Разработал backend веб-приложения для управления проектами и задачами (boardly.ru).</li>
-          <li>Реализовал функционал создания досок и перемещения задач между колонками.</li>
-          <li>Добавил сбор и отображение аналитических метрик по задачам и загруженности команды.</li>
-          <li>Настроил контейнеризацию через Docker для развёртывания приложения.</li>
-        </ul>
-      </details>
-    </div>
-
-    <div class="item">
-      <div class="item-header">
-        <span class="title">Alfa Billing</span>
-        <span class="date">2025</span>
-      </div>
-      <div class="tech-stack">C#, ASP.NET Core, PostgreSQL, Quartz, JWT, Docker</div>
-      <details>
-        <summary>Подробно..</summary>
-        <ul>
-          <li>Разработал архитектуру приложения и реализовал основные CRUD-операции.</li>
-          <li>Настроил планировщик Quartz для автоматического списания средств и напоминаний.</li>
-          <li>Реализовал разграничение ролей пользователей с помощью JWT.</li>
-        </ul>
-      </details>
-    </div>
-
-    <div class="item">
-      <div class="item-header">
-        <span class="title">Web Clicker</span>
-        <span class="date">2024</span>
-      </div>
-      <div class="tech-stack">C#, ASP.NET Core, MySql, EF, MediatR, Identity</div>
-      <details>
-        <summary>Подробно..</summary>
-        <ul>
-          <li>Разработал браузерную игру в стиле "куки-кликера".</li>
-          <li>Использовал MediatR для обработки запросов к API.</li>
-          <li>Реализовал систему авторизации через ASP.NET Identity.</li>
-        </ul>
-      </details>
-    </div>
-
-    <div class="item">
-      <div class="item-header">
-        <span class="title">Show Work</span>
-        <span class="date">2024</span>
-      </div>
-      <div class="tech-stack">C#, ASP.NET Core MVC, Razor, JavaScript, Dapper, MSSQL</div>
-      <details>
-        <summary>Подробно..</summary>
-        <ul>
-          <li>Разработал основной функционал, архитектуру приложения и CRUD-операции.</li>
-          <li>Использовал Razor Pages для отрисовки динамических элементов страницы.</li>
-          <li>Написал Unit-тесты для проверки работоспособности модулей.</li>
-        </ul>
-      </details>
-    </div>
-
-    <div class="item">
-      <div class="item-header">
-        <span class="title">The Binding Of Student</span>
-        <span class="date">2024</span>
-      </div>
-      <div class="tech-stack">C#, Monogame</div>
-      <details>
-        <summary>Подробно..</summary>
-        <ul>
-          <li>Создал 2D Roguelike-игру с процедурной генерацией комнат и противников.</li>
-        </ul>
-      </details>
-    </div>
-  </section>
-
-  <section>
-    <h2>Образование</h2>
-    <div class="item">
-      <div class="item-header">
-        <span class="title">Прикладная информатика (Бакалавр)</span>
-        <span class="date">2023 — н.в.</span>
-      </div>
-      <div class="org">Уральский Федеральный Университет</div>
-    </div>
-    <div class="item">
-      <div class="item-header">
-        <span class="title">Информационные системы и программирование</span>
-        <span class="date">2018 — 2022</span>
-      </div>
-      <div class="org">Каменск-Уральский Политехнический Колледж</div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Технические навыки</h2>
-    <div class="skills-grid">
-      <div class="skill-category"><strong>Языки</strong><span>C#, SQL (PostgreSQL, MSSQL, MySQL), Python, T-SQL, JavaScript, HTML/CSS</span></div>
-      <div class="skill-category"><strong>Backend</strong><span>.NET 10/9/8, .NET Framework 4.7, ASP.NET Core, EF Core, Dapper, Linq2db, MediatR, FluentValidation, AutoMapper</span></div>
-      <div class="skill-category"><strong>Интеграции</strong><span>REST API, gRPC, Kafka, RabbitMQ, Telegram Bot API, Firebase</span></div>
-      <div class="skill-category"><strong>Безопасность</strong><span>Keycloak, JWT, OAuth 2.0, ASP.NET Identity, CORS, HTTPS, SSO</span></div>
-      <div class="skill-category"><strong>Хранилища и фоновые задачи</strong><span>PostgreSQL, MSSQL, MySQL, Redis, MinIO (S3), Hangfire, Quartz</span></div>
-      <div class="skill-category"><strong>Frontend & UI</strong><span>Avalonia, Blazor WASM, WPF, Razor / Razor Pages</span></div>
-      <div class="skill-category"><strong>Инфраструктура и тестирование</strong><span>Docker, Docker Compose, CI/CD, Testcontainers, xUnit, Serilog, Graylog, Swagger/OpenAPI, Consul</span></div>
-      <div class="skill-category"><strong>Инструменты</strong><span>Visual Studio, VS Code, Git, Postman, DBeaver, Linux, PowerShell, OpenLens, Jira, Mattermost, Confluence</span></div>
-    </div>
-  </section>
-</div>
-
+    <section id="skills" class="resume-section" aria-labelledby="skills-title">
+      <h2 id="skills-title">Навыки</h2>
+      <dl class="fact-list">
+        <div>
+          <dt>Разработка</dt>
+          <dd>C#, .NET, ASP.NET Core, EF Core, LINQ, Dapper, MediatR, Python, SQL, T-SQL</dd>
+        </div>
+        <div>
+          <dt>Хранилища</dt>
+          <dd>PostgreSQL, Microsoft SQL Server, MongoDB, Redis, MinIO (S3)</dd>
+        </div>
+        <div>
+          <dt>Интеграции</dt>
+          <dd>REST, gRPC, Kafka, RabbitMQ, YARP, Keycloak, Hangfire, Quartz</dd>
+        </div>
+        <div>
+          <dt>Инфраструктура</dt>
+          <dd>Git, Docker, Docker Compose, GitHub Actions, CI/CD, Consul, Graylog</dd>
+        </div>
+        <div>
+          <dt>Тестирование</dt>
+          <dd>xUnit, Shouldly, FakeItEasy, Testcontainers</dd>
+        </div>
+        <div>
+          <dt>Интерфейсы</dt>
+          <dd>Blazor, Avalonia, WPF, Razor, JavaScript, HTML и CSS</dd>
+        </div>
+        <div>
+          <dt>Языки</dt>
+          <dd>Русский — родной · английский — B2</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
 </body>
 </html>
